@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Thank You!</h1>
+    <p>Your payment was successful.</p>
+    <p>Reference: <span id="ref"></span></p>
+    <a href="index.html">Back to Home</a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('ref').textContent = params.get('ref') || 'N/A';
+  </script>
+</body>
+</html>

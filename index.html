@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Free Store – Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .field {
+      margin-bottom: 15px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Checkout</h1>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+    </div>
+    <div class="field">
+      <label for="amount">Amount (GHS)</label>
+      <input type="number" id="amount" placeholder="Enter amount e.g. 50" required>
+    </div>
+    <button id="payButton">Pay Now</button>
+  </div>
+
+  <!-- Paystack inline script -->
+  <script src="https://js.paystack.co/v2/inline.js"></script>
+  <script>
+    document.getElementById('payButton').addEventListener('click', function(){
+      const email = document.getElementById('email').value;
+      const amountGhs = document.getElementById('amount').value;
+      if(!email || !amountGhs) {
+        alert('Please fill email and amount');
+        return;
+      }
+      const amountInPesewas = parseFloat(amountGhs) * 100; 
+      var handler = PaystackPop.setup({
+        key: 'pk_test_your_public_key_here', // Replace with your Paystack public key
+        email: email,
+        amount: amountInPesewas,
+        currency: 'GHS',
+        ref: '' + Math.floor((Math.random() * 1000000000) + 1),
+        onClose: function(){
+          alert('Transaction was not completed, window closed.');
+        },
+        callback: function(response){
+          alert('Payment complete! Reference: ' + response.reference);
+          window.location = 'thankyou.html?ref=' + response.reference;
+        }
+      });
+      handler.openIframe();
+    });
+  </script>
+</body>
+</html>
